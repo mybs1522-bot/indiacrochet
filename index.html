@@ -320,6 +320,35 @@ dialog.co::backdrop{background:#2a111699;backdrop-filter:blur(3px)}
 .co .btn{width:100%}
 .co .btn[disabled]{opacity:.6;cursor:progress}
 .co-safe{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--soft);font-size:13px;font-weight:700;margin:0;text-align:center}
+
+/* ===== yarn-ball progress line under the menu ===== */
+.yline{position:absolute;left:0;right:0;bottom:-3px;height:5px;background:color-mix(in srgb,var(--rose) 28%,transparent);overflow-x:clip;pointer-events:none}
+.yline i{display:block;height:100%;background:repeating-linear-gradient(115deg,#ffc42e 0 7px,#d99600 7px 9px);transform-origin:0 0;transform:scaleX(var(--p,0))}
+.yline svg{position:absolute;top:-10px;left:calc(var(--p,0)*(100% - 24px));width:24px;height:24px;transform:rotate(calc(var(--p,0)*2200deg))}
+
+/* ===== seven days: the granny square is crocheted while you scroll ===== */
+.days{background:#0b4b4f;color:#fff}
+.days h2{max-width:20ch}
+.days .hand{color:#ffc42e}
+.days .lead{color:inherit;opacity:.88}
+.gs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,6vw,90px)}
+.gs-stage{position:sticky;top:76px;height:calc(100svh - 84px);display:grid;place-items:center;align-self:start}
+.gs-stage canvas{display:block;width:min(100%,calc(100svh - 120px));height:auto;aspect-ratio:1}
+.gs-days{list-style:none;margin:0;padding:12vh 0 52vh}
+.gs-days li{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.45;transition:opacity .35s}
+.gs-days li.on{opacity:1}
+.gs-days b{font-size:22px;font-weight:900;line-height:1.1;color:#ffc42e}
+.gs-days h3{font-size:clamp(30px,3.6vw,46px);line-height:1.08;margin:6px 0 10px}
+.gs-days p{font-size:19px;margin:0;max-width:34ch}
+@media(max-width:900px){
+ .gs{grid-template-columns:minmax(0,1fr) clamp(124px,36vw,300px);gap:18px;margin-top:22px}
+ .gs-stage{order:2;top:86px;height:auto;display:block}
+ .gs-stage canvas{width:100%}
+ .gs-days{padding:0}
+ .gs-days li{min-height:0;padding:14px 0 13px;border-top:1.5px dashed #ffffff40;opacity:.8}
+ .gs-days b{font-size:16px}.gs-days h3{font-size:21px;line-height:1.15;margin:2px 0 4px}.gs-days p{font-size:16px;line-height:1.4}
+}
+@media(prefers-reduced-motion:reduce){.gs-days li{min-height:0;opacity:1;padding-block:20px;transition:none}.gs-days{padding:0}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -349,6 +378,7 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
   <div class="links"><a href="#inside">What's inside</a><a href="#tidbits">Tidbits</a><a href="#story">About</a><a href="#faq">FAQ</a></div>
   <a class="btn buy" href="#offer">Start learning</a>
  </div>
+ <div class="yline" id="yline" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#ffc42e"/><path d="M3 9c6-4 12-4 18 0M2 14c7-5 13-5 20 0M6 20c4-5 9-6 14-4" fill="none" stroke="#b07a00" stroke-width="1.6" stroke-linecap="round"/></svg></div>
 </nav>
 
 <header class="band hero" id="top">
@@ -421,6 +451,18 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
      <p class="fine">Open them on any phone, tablet or computer, or print the ones you love.</p>
     </div>
    </article>
+  </div>
+ </div>
+</section>
+
+<section class="band days" id="days">
+ <div class="in">
+  <div class="hand">One round a day</div>
+  <h2>Watch a granny square grow in seven days</h2>
+  <p class="lead">Scroll down. Each day of the course adds one more round, the way your skills will.</p>
+  <div class="gs">
+   <div class="gs-stage"><canvas id="square" role="img" aria-label="A colourful granny square being crocheted, one round for each day of the course"></canvas></div>
+   <ol class="gs-days" id="gsDays"></ol>
   </div>
  </div>
 </section>
@@ -914,6 +956,119 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
  heroObs.observe($('.hero .btn'));
  const offerObs = new IntersectionObserver(([e]) => { offerOn = e.isIntersecting; upd(); });
  offerObs.observe($('#offer .box'));
+
+ // ===== yarn-ball line + granny square that is crocheted while you scroll =====
+ {
+ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ $('#gsDays').innerHTML = MODS.map((m, i) => `<li><b>Day ${i + 1}</b><h3>${m[0]}</h3><p>${m[1]}</p></li>`).join('');
+ const Y = { rani:['#7d0838','#cf1a68','#ff77a8'], haldi:['#b57900','#ffc42e','#fff0b0'], cotton:['#c9a9b7','#fff6f9','#ffffff'], mor:['#043d42','#148a8f','#7bdcdc'], parrot:['#4c7a14','#8cc63f','#d9f5a8'], blush:['#c0577e','#ff9dbd','#ffe0ea'], plum:['#260a1f','#6b2a5a','#b974a5'] };
+ const strand = (g, p, w, c, t = 1) => {          // p = cubic curve, t = how much of it is pulled through
+  const n = 12, P = [];
+  for (let i = 0; i <= n; i++) {
+   const u = i / n * t, a = 1 - u, k = [a * a * a, 3 * a * a * u, 3 * a * u * u, u * u * u];
+   P.push([k[0] * p[0] + k[1] * p[2] + k[2] * p[4] + k[3] * p[6], k[0] * p[1] + k[1] * p[3] + k[2] * p[5] + k[3] * p[7]]);
+  }
+  g.lineCap = g.lineJoin = 'round';
+  const line = () => { g.beginPath(); P.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke(); };
+  g.strokeStyle = c[0]; g.lineWidth = w; line();
+  g.strokeStyle = c[1]; g.lineWidth = w * .8; line();
+  for (let pass = 0; pass < 2; pass++) {          // the twist of the plies
+   g.strokeStyle = c[pass ? 2 : 0]; g.globalAlpha = pass ? .6 : .38; g.lineWidth = w * (pass ? .1 : .11); g.beginPath();
+   for (let i = 1; i < n; i++) {
+    const dx = P[i + 1][0] - P[i - 1][0], dy = P[i + 1][1] - P[i - 1][1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, h = w * .3, o = pass ? w * .16 : 0;
+    g.moveTo(P[i][0] - uy * h - ux * h + ux * o, P[i][1] + ux * h - uy * h + uy * o); g.lineTo(P[i][0] + uy * h + ux * h + ux * o, P[i][1] - ux * h + uy * h + uy * o);
+   }
+   g.stroke();
+  }
+  g.globalAlpha = 1;
+  return P[n];
+ };
+ // A true granny square: clusters of three double crochets, each sitting in a gap of the round below.
+ const pattern = rounds => {
+  const out = [], h = r => .1 + .88 * r / rounds, turn = (s, x, y) => s === 0 ? [x, y] : s === 1 ? [-y, x] : s === 2 ? [-x, -y] : [y, -x];
+  for (let r = 1; r <= rounds; r++) {
+   const list = [], a = h(r - 1), b = h(r), wide = 2 * b / r, w = Math.min(wide * .32, .88 / rounds * .72);
+   for (let s = 0; s < 4; s++) {
+    const q = (...v) => { const o = []; for (let i = 0; i < v.length; i += 2) o.push(...turn(s, v[i], v[i + 1])); return o; };
+    for (let k = 0; k < r; k++) for (let j = -1; j <= 1; j++) {
+     const bx = (r > 1 ? (k / (r - 1) * 2 - 1) * a * .94 : 0) + j * w * .45, tx = ((k + .5) / r * 2 - 1) * b * .97 + j * w * .98, by = -a + w * .1, ty = -b + w * .42;
+     list.push({ w, parts: [q(bx, by, bx, by - (a ? .02 : 0), tx, ty + .04, tx, ty), q(tx - w * .42, ty + (by - ty) * .42, tx - w * .1, ty + (by - ty) * .42, tx + w * .1, ty + (by - ty) * .3, tx + w * .42, ty + (by - ty) * .3), q(tx - w * .5, ty, tx - w * .2, ty - w * .45, tx + w * .2, ty - w * .45, tx + w * .5, ty)] });
+    }
+    list.push({ w: w * .8, parts: [q(b * .97, -b + w * .3, b * 1.04, -b * 1.03, b * 1.03, -b * 1.04, b - w * .3, -b * .97)] });
+   }
+   out.push(list);
+  }
+  return out;
+ };
+ const drawStitch = (g, st, S, c, t = 1) => {
+  const n = st.parts.length; let tip;
+  st.parts.forEach((p, i) => { const u = Math.min(1, Math.max(0, t * n - i)); if (u > 0) tip = strand(g, p.map(v => v * S), st.w * S * (i === 1 ? .55 : i === 2 ? .8 : 1), c, u); });
+  return tip;
+ };
+ const ring = (g, S, c) => { for (let i = 0; i < 4; i++) { const r = .075 * S, a = i * Math.PI / 2, k = 1.35; strand(g, [Math.cos(a) * r, Math.sin(a) * r, Math.cos(a + .5) * r * k * .82, Math.sin(a + .5) * r * k * .82, Math.cos(a + 1.07) * r * k * .82, Math.sin(a + 1.07) * r * k * .82, Math.cos(a + 1.57) * r, Math.sin(a + 1.57) * r], .05 * S, c); } };
+ const hook = (g, x, y, z, ang) => {
+  g.save(); g.translate(x, y); g.rotate(ang); g.scale(z, z); g.lineCap = 'round';
+  g.shadowColor = '#0006'; g.shadowBlur = 10 * z; g.shadowOffsetY = 6 * z;
+  g.strokeStyle = '#d9dde3'; g.lineWidth = 9; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 96); g.stroke();
+  g.strokeStyle = '#ff8fb4'; g.lineWidth = 19; g.beginPath(); g.moveTo(0, 104); g.lineTo(0, 236); g.stroke();
+  g.shadowColor = '#0000'; g.strokeStyle = '#fff9'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-2, 4); g.lineTo(-2, 90); g.moveTo(-5, 110); g.lineTo(-5, 228); g.stroke();
+  g.fillStyle = '#7d8794'; g.beginPath(); g.moveTo(5, 7); g.lineTo(-2, 13); g.lineTo(5, 18); g.fill();
+  g.restore();
+ };
+ const fit = (c, cssW, cssH, cap = 2) => { const d = Math.min(devicePixelRatio || 1, cap); c.width = Math.round(cssW * d); c.height = Math.round(cssH * d); return c.getContext('2d'); };
+ const WAYS = [['haldi','rani','cotton','mor','haldi','parrot','rani'],['cotton','haldi','rani','blush','cotton','mor','haldi'],['rani','cotton','parrot','haldi','mor','blush','cotton'],['parrot','cotton','mor','cotton','rani','haldi','mor']];
+ // the seven-day square
+ const P7 = pattern(7), sq = $('#square'), steps = $$('#gsDays li');
+ let sg, SS, work, layers = [], cur = 0, want = 0, run = 0;
+ const sizeSquare = () => {
+  const d = sq.clientWidth; if (!d) return; sg = fit(sq, d, d, innerWidth > 900 ? 2 : 1.75); SS = sq.width * .4;
+  layers = []; let prev = null;
+  // each finished round is kept as a picture, so scrolling back is instant
+  layers.get = r => {
+   if (layers[r]) return layers[r];
+   const o = document.createElement('canvas'); o.width = o.height = sq.width; const g = o.getContext('2d');
+   if (r > 0) g.drawImage(layers.get(r - 1), 0, 0);
+   g.translate(o.width / 2, o.width / 2);
+   if (r === 0) ring(g, SS, Y[WAYS[0][0]]); else P7[r - 1].forEach(st => drawStitch(g, st, SS, Y[WAYS[0][r - 1]]));
+   return layers[r] = o;
+  };
+  paint(cur);
+ };
+ const paint = p => {
+  if (!sg) return; const W = sq.width, r = Math.min(6, Math.floor(p)), part = Math.min(1, p - r), list = P7[r], n = part * list.length, col = Y[WAYS[0][r]];
+  sg.setTransform(1, 0, 0, 1, 0, 0); sg.clearRect(0, 0, W, W);
+  sg.drawImage(part >= 1 ? layers.get(7) : layers.get(r), 0, 0);
+  if (part >= 1 || calm) return;
+  sg.translate(W / 2, W / 2);
+  // finished stitches of this round collect on one canvas, so a frame only draws what is new
+  const full = Math.floor(n);
+  if (!work || work.r !== r || work.n > full || work.c.width !== W) { const c = document.createElement('canvas'); c.width = c.height = W; const g = c.getContext('2d'); g.drawImage(layers.get(r), 0, 0); g.translate(W / 2, W / 2); work = { c, g, r, n: 0, tip: [0, 0] }; }
+  while (work.n < full) work.tip = drawStitch(work.g, list[work.n++], SS, col);
+  sg.drawImage(work.c, -W / 2, -W / 2);
+  const tip = (full < list.length && drawStitch(sg, list[full], SS, col, n - full)) || work.tip;
+  strand(sg, [tip[0], tip[1], tip[0] + W * .1, tip[1] + W * .16, W * .2, W * .3, W * .47, W * .5], SS * .045, col);
+  hook(sg, tip[0], tip[1], W / 760, -.62);
+ };
+ const step = () => {
+  cur += (want - cur) * .16; if (Math.abs(want - cur) < .004) cur = want;
+  paint(cur); run = cur === want ? 0 : requestAnimationFrame(step);
+ };
+ const readScroll = () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('#yline').style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max) : 0);
+  if (calm) return;
+  const y = innerWidth > 900 ? innerHeight * .56 : innerHeight * .6; let p = 0, on = 0;
+  steps.forEach((s, i) => { const b = s.getBoundingClientRect(); const f = Math.min(1, Math.max(0, (y - b.top) / b.height)); p += f; if (f > 0) on = i; });
+  steps.forEach((s, i) => s.classList.toggle('on', i === on));
+  if (p !== want) { want = p; if (!run) run = requestAnimationFrame(step); }
+ };
+ let ask = 0; addEventListener('scroll', () => { if (!ask) ask = requestAnimationFrame(() => { ask = 0; readScroll(); }); }, { passive: true });
+ if (calm) cur = want = 7;
+ let ready = false, lastW = innerWidth, later;
+ new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); ready = true; sizeSquare(); } }, { rootMargin: '600px' }).observe(sq);
+ addEventListener('resize', () => { readScroll(); if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(later); later = setTimeout(() => ready && sizeSquare(), 180); });
+ readScroll();
+ }
 
  // persistent countdown timer on CTAs
  (() => {
