@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -67,8 +67,9 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
   <p class="soft">Your course and your 1,000+ pattern ebooks are ready. Bookmark this page, it's your access page.</p>
   <a class="btn" id="course" href="https://drive.google.com/drive/folders/1nPBjE2lF69x2nd7lGw9O8EhKV7bhMch6?usp=sharing" target="_blank" rel="noopener">Open your course &amp; 1,000+ ebooks</a>
   <a class="btn ghost" id="ebooks" href="#" target="_blank" rel="noopener" hidden>Get the 1,000+ pattern ebooks</a>
+  <div class="mail" id="kitNote" hidden><b>Your Crochet Starter Kit is ordered.</b><br>Your delivery address is in the email we sent you. Please check it, and reply to that email if anything needs changing.</div>
   <ol class="steps">
-   <li><b class="n">1</b><span>Grab any hook and a ball of smooth, light-coloured yarn.</span></li>
+   <li><b class="n">1</b><span>Take any hook and a ball of smooth, light-coloured wool.</span></li>
    <li><b class="n">2</b><span>Open Day 1 and give it 20 quiet minutes.</span></li>
    <li><b class="n">3</b><span>One lesson a day. By Day 7 you'll be holding something you made.</span></li>
   </ol>
@@ -89,7 +90,7 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
 
  <section id="fail" hidden>
   <h1>We couldn't confirm a payment</h1>
-  <p class="soft" id="failText">No money has been taken for this attempt. You can try again with another card.</p>
+  <p class="soft" id="failText">We don't see a completed payment for this order. If your bank or UPI app shows a debit, wait a few minutes and refresh this page.</p>
   <a class="btn" href="/#offer">Back to checkout</a>
  </section>
 </main>
@@ -99,19 +100,17 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
  const $ = s => document.querySelector(s);
  const show = id => ['loading', 'ok', 'pending', 'fail'].forEach(k => $('#' + k).hidden = k !== id);
  const q = new URLSearchParams(location.search);
- const pi = q.get('payment_intent');
- const status = q.get('redirect_status');
+ const order = q.get('order_id');
 
  async function check(tries = 0) {
-  if (!pi) return show('fail');
-  if (status === 'failed') return show('fail');
+  if (!order) return show('fail');
   try {
-   const r = await fetch('/api/verify?payment_intent=' + encodeURIComponent(pi));
+   const r = await fetch('/api/verify?order_id=' + encodeURIComponent(order));
    const d = await r.json();
    if (!d.ok) {
-    // Stripe can take a few seconds to mark a card payment succeeded.
+    // Razorpay can take a few seconds to mark an order paid.
     if (tries < 4) return setTimeout(() => check(tries + 1), 1500);
-    return show(status === 'processing' ? 'pending' : 'fail');
+    return show(r.status === 502 ? 'pending' : 'fail');
    }
    $('#name').textContent = d.name || 'friend';
    $('#email').textContent = d.email || 'your email';
@@ -128,13 +127,13 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
     $('#course').textContent = 'Open your course & 1,000+ ebooks';
     $('#ebooks').hidden = true;
    }
-   history.replaceState(null, '', location.pathname + '?payment_intent=' + encodeURIComponent(pi));   // keeps a clean, bookmarkable link
+   $('#kitNote').hidden = !d.kit;
    if (typeof fbq === 'function') {
-    const k = 'fbq_pur_' + pi;
+    const k = 'fbq_pur_' + order;
     let sent = false;
     try { sent = !!localStorage.getItem(k); } catch {}
     if (!sent) {
-     fbq('track', 'Purchase', { value: 49, currency: 'USD' }, { eventID: pi });
+     fbq('track', 'Purchase', { value: d.amount / 100, currency: d.currency }, { eventID: order });
      try { localStorage.setItem(k, '1'); } catch {}
     }
    }
@@ -151,7 +150,7 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
   const b = $('#resend'), m = $('#msg');
   b.disabled = true; m.textContent = 'Sending…';
   try {
-   const r = await fetch('/api/resend-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ payment_intent: pi }) });
+   const r = await fetch('/api/resend-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ order_id: order }) });
    const d = await r.json();
    m.textContent = r.ok ? 'Sent! It should arrive within a minute.' : (d.error || 'Could not send. Please try again.');
   } catch { m.textContent = 'Could not send. Please try again.'; }

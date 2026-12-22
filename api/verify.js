@@ -1,13 +1,17 @@
-// Called by the thank-you page: confirms the payment server-side, then shows course access.
-// Also sends the access email if the webhook has not done it yet.
-import { paidOrder, deliverOnce, access, json } from './_lib/shop.js';
+// Called by the thank-you page: asks Razorpay whether the order is really paid, then shows access.
+// Also sends the emails if the webhook has not done it yet.
+import { paidOrder, deliverOnce, access, hasKit, json } from './_lib/shop.js';
 
 const mask = e => e.replace(/^(.)(.*)(@.*)$/, (m, a, b, c) => a + '•'.repeat(Math.min(b.length, 6)) + c);
 
 export async function GET(request) {
-  const pi = await paidOrder(new URL(request.url).searchParams.get('payment_intent'));
-  if (!pi) return json({ ok: false }, 404);
-  let emailed = Boolean(pi.metadata.access_emailed);
-  try { if (await deliverOnce(pi)) emailed = true; } catch (e) { console.error('verify email', e.message); }
-  return json({ ok: true, name: pi.metadata.name, email: mask(pi.metadata.email), emailed, ...access() });
+  try {
+    const order = await paidOrder(new URL(request.url).searchParams.get('order_id'));
+    if (!order) return json({ ok: false }, 404);
+    try { await deliverOnce(order); } catch (e) { console.error('verify delivery', e.message); }
+    return json({ ok: true, name: order.notes.name, email: mask(order.notes.email), emailed: Boolean(order.notes.access_emailed), kit: hasKit(order), amount: order.amount, currency: order.currency, ...access() });
+  } catch (e) {
+    console.error('verify', e.message);
+    return json({ ok: false }, 502);
+  }
 }
