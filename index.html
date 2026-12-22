@@ -238,6 +238,13 @@ details p{color:var(--soft)}
 .co-timer{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border-radius:14px;background:var(--pink2);border:1px dashed var(--rose);color:var(--rose);font-size:13px;font-weight:800;text-align:center}
 .co-timer .dot{width:8px;height:8px;border-radius:50%;background:var(--rose);flex:none;animation:tpulse 1.4s ease-in-out infinite}
 .co-timer time{font-variant-numeric:tabular-nums;background:var(--rose);color:var(--roseInk);padding:2px 8px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.03em}
+.co-lang{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.co-lang label{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;font-size:15px;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.co-lang input{position:absolute;opacity:0;pointer-events:none}
+.co-lang label:has(input:checked){border-color:var(--rose);background:var(--pink2);color:var(--rose);box-shadow:0 0 0 2px color-mix(in srgb,var(--rose) 18%,transparent)}
+.co-lang label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.co-lang label::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none;box-sizing:border-box}
+.co-lang label:has(input:checked)::before{border-color:var(--rose);background:var(--rose);box-shadow:inset 0 0 0 3px var(--pink2)}
 .sticky .sticky-timer{font-size:11px;font-weight:800;color:var(--rose);font-variant-numeric:tabular-nums}
 @keyframes tpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
 @media(prefers-reduced-motion:reduce){.cta-timer .dot{animation:none}}
@@ -595,6 +602,13 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
  <form id="coForm" novalidate>
   <div class="co-head"><img src="img/logo.png" alt=""><div><h2 id="coTitle" class="co-title"><span class="co-item"><svg class="co-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M10 8.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/><path d="M8 21h8"/></svg>Course</span><span class="co-plus">+</span><span class="co-item"><svg class="co-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.5 4.5 6 4.5 3 5.5v13C6 17.5 9.5 17.5 12 19c2.5-1.5 6-1.5 9-.5v-13C18 4.5 14.5 4.5 12 6z"/><path d="M12 6v13"/></svg>1,000+ Books</span></h2><p>Learn Crochet with Sana · instant access</p></div><button type="button" class="co-x" id="coClose" aria-label="Close checkout">×</button></div>
   <div class="co-timer" role="timer" aria-live="off"><span class="dot" aria-hidden="true"></span><span>₹999 offer ends in</span><time data-timer>02:47:33</time><span>· Price becomes ₹2,999</span></div>
+  <div class="co-sec">
+   <span class="co-lab" id="coLangLab">Course language</span>
+   <div class="co-lang" role="radiogroup" aria-labelledby="coLangLab">
+    <label><input type="radio" name="language" value="English" checked>English</label>
+    <label><input type="radio" name="language" value="Hindi">Hindi</label>
+   </div>
+  </div>
   <label class="kit" id="kit" for="kitBox">
    <span class="kit-h"><input type="checkbox" id="kitBox" autocomplete="off"><b class="kit-t">Want Crochet Kit too?</b><b class="kit-p">+ <span id="kitPrice">₹999</span></b></span>
    <img src="img/kit.jpg" alt="Crochet kit: zip pouch, 6 yarn balls, 9 hooks, stitch markers, needles, scissors and measuring tape" width="496" height="480">
@@ -859,7 +873,8 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
    if (bad) { err.textContent = bad[2]; return $(bad[0]).focus(); }
    setBusy(true);
    try {
-    const body = { kit, name: val('#coName'), phone, email: val('#coEmail'), ...(kit ? { address: val('#coAddr'), pincode: val('#coPin'), city: val('#coCity'), state: val('#coState') } : {}) };
+    const language = (form.querySelector('input[name="language"]:checked') || {}).value || 'English';
+    const body = { kit, language, name: val('#coName'), phone, email: val('#coEmail'), ...(kit ? { address: val('#coAddr'), pincode: val('#coPin'), city: val('#coCity'), state: val('#coState') } : {}) };
     const [r] = await Promise.all([fetch('/api/create-order', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }), loadRazorpay()]);
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(d.error || 'Payment could not be started. Please try again in a moment.');
