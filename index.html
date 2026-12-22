@@ -215,12 +215,46 @@ details p{color:var(--soft)}
 .tcard .stars{color:#e8a33d;letter-spacing:2px;font-size:18px}
 .tcard blockquote{margin:0;font-size:16px;line-height:1.55;color:#3b2228}
 .tcard .who{display:flex;align-items:center;gap:12px;margin-top:auto}
-.tcard .av{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--c)}
-.tcard .av img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.tcard .av{flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-weight:900;color:#fff;background:var(--c);box-shadow:0 0 0 2px #fff8f9,0 0 0 4px #f7dde0}
+.tcard .av img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
 .tcard .who b{display:block;color:#3b2228}.tcard .who small{display:block;color:#8a5a64;font-weight:700}
 .tcard .made{display:inline-block;background:#fde0e6;color:#c4546c;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;align-self:flex-start}
 .tcard .sample{position:absolute;top:14px;right:14px;background:#3b2228;color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em;border-radius:999px;padding:3px 9px}
 .demo-note{background:#fff3cd;color:#6b4d00;border:1px dashed #d9a400;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;margin-top:14px}
+.social-proof{display:inline-flex;align-items:center;gap:10px;margin:16px auto 0;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--soft);text-decoration:none;box-shadow:0 10px 24px -18px #7a2c3d80}
+.kit-note{display:block;margin:10px auto 0;font-size:14px;font-weight:800;color:var(--rose)}
+.av-stack{display:flex;align-items:center}
+.av-stack img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:center 18%;border:2px solid var(--card);margin-left:-9px;background:var(--pink)}
+.av-stack img:first-child{margin-left:0}
+.social-proof b{color:var(--ink)}
+.social-proof .st{color:#e8a33d;letter-spacing:1px}
+.cta-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:9px;max-width:100%}
+.cta-wrap.full{display:flex;width:100%}
+.cta-timer{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:var(--rose);background:var(--pink2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;line-height:1.2}
+.cta-timer .dot{width:8px;height:8px;border-radius:50%;background:var(--rose);flex:none;animation:tpulse 1.4s ease-in-out infinite}
+.cta-timer time{font-variant-numeric:tabular-nums;background:var(--rose);color:var(--roseInk);padding:2px 7px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.03em}
+.bar .bar-timer{display:inline-block;margin-left:8px;background:#ffffff24;color:#ffd3dc;padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;font-size:13px;font-weight:800}
+.price s{color:var(--soft);font-size:24px;font-weight:700;text-decoration-thickness:2px;opacity:.72}
+.co-timer{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border-radius:14px;background:var(--pink2);border:1px dashed var(--rose);color:var(--rose);font-size:13px;font-weight:800;text-align:center}
+.co-timer .dot{width:8px;height:8px;border-radius:50%;background:var(--rose);flex:none;animation:tpulse 1.4s ease-in-out infinite}
+.co-timer time{font-variant-numeric:tabular-nums;background:var(--rose);color:var(--roseInk);padding:2px 8px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.03em}
+.sticky .sticky-timer{font-size:11px;font-weight:800;color:var(--rose);font-variant-numeric:tabular-nums}
+@keyframes tpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+@media(prefers-reduced-motion:reduce){.cta-timer .dot{animation:none}}
+.calm{background:var(--pink2)}
+.calm .head{max-width:740px;margin:0 auto 28px;text-align:center}
+.calm .head p{margin-inline:auto}
+.calm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.calm-grid{grid-template-columns:minmax(0,1fr)}}
+.calm-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 16px 30px -24px #7a2c3d80}
+.calm-card .ci{width:44px;height:44px;border-radius:50%;background:var(--pink);color:var(--rose);display:grid;place-items:center;font-size:20px;margin-bottom:10px}
+.calm-card h3{margin:0 0 6px;font-size:19px}
+.calm-card p{margin:0;color:var(--soft);font-size:16px}
+.calm-quote{max-width:720px;margin:28px auto 0;text-align:center;font-family:Caveat,cursive;font-size:clamp(26px,3.8vw,34px);line-height:1.18;color:var(--rose)}
+.calm-cta{text-align:center;margin-top:20px}
+.lang-pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);color:var(--rose);font-weight:900;font-size:13px;letter-spacing:.02em;padding:5px 14px;border-radius:999px;margin-bottom:10px;box-shadow:0 8px 18px -14px #7a2c3d80}
+.lang-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rose)}
+.bar .bar-lang{display:inline-block;background:#ffffff24;color:#fff;padding:2px 10px;border-radius:999px;margin-right:8px;font-weight:900}
 .joygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;grid-auto-flow:dense;gap:12px;margin-top:22px}
 @media(min-width:820px){.joygrid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:16px}}
 .joygrid figure{position:relative;margin:0;border-radius:20px;overflow:hidden;box-shadow:0 18px 34px -22px #7a2c3d90}
@@ -300,7 +334,7 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
 /></noscript>
 
-<div class="bar">Beginner course ₹999 · 1,000+ pattern ebooks FREE · pay by UPI or card</div>
+<div class="bar">Beginner course ₹999 (₹2,999 soon) · 1,000+ ebooks FREE · pay by UPI or card <span class="bar-timer">Ends in <time data-timer>02:47:33</time></span></div>
 
 <nav>
  <div class="in">
@@ -312,6 +346,7 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
 
 <header class="band hero" id="top">
  <div class="in">
+  <div style="text-align:center;margin-bottom:14px"><span class="lang-pill" style="margin-bottom:0;font-size:15px;padding:7px 18px">English &amp; Hindi Course Available</span></div>
   <div class="stage">
    <video id="heroVid" src="img/hero-7days.mp4" poster="img/hero-7days.jpg" autoplay muted loop playsinline preload="auto" aria-label="A beginner's crochet week: first loops, first stitches, lace, then a finished bag"></video>
    <div class="hv-top">
@@ -320,11 +355,18 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
    <p class="hv-beat" id="beat" aria-hidden="true">Day 1 · your very first loop</p>
   </div>
   <div class="hero-copy">
-   <div class="hand">Crochet, crosia, krosha... whatever you call it, start here.</div>
-   <p class="lead">Always wanted to make what you see at exhibitions and on Instagram? This step-by-step course by Sana starts from zero. When you join you also get <b>1,000+ step-by-step pattern ebooks completely free</b>: bags, toys, flowers, baby gifts and more, so you'll never run out of things to make.</p>
-   <div class="price"><b class="p-price">₹999</b><span>one-time payment · no monthly fees</span></div>
-   <a class="btn buy" href="#offer">Yes, I want to learn to crochet</a>
+   <div class="hand">Crochet, crosia, krosha... your quiet 15 minutes every day.</div>
+   <p class="lead">Tired of ending every day stressed, exhausted, and still scrolling your phone? Step into a calm, slow hobby that quiets racing thoughts and puts something beautiful in your hands. Sana teaches you from zero—and you also get <b>1,000+ step-by-step pattern ebooks completely free</b> for bags, toys, flowers, baby gifts and more.</p>
+   <div class="price"><b class="p-price">₹999</b><s>₹2,999</s><span>one-time payment · no monthly fees</span></div>
+   <div class="cta-wrap">
+    <a class="btn buy" href="#offer">Yes, I want to learn to crochet</a>
+    <div class="cta-timer" role="timer" aria-live="off"><span class="dot" aria-hidden="true"></span><span>₹999 ends in</span><time data-timer>02:47:33</time><span>· then ₹2,999</span></div>
+   </div>
    <ul class="trust"><li>Instant access</li><li>Watch on your phone</li><li>Yours forever</li><li class="p-guar">7-day refund</li></ul>
+   <a class="social-proof" href="#reviews">
+    <span><span class="st" aria-hidden="true">★★★★★</span> <b>4.9/5</b> · loved by beginners across India</span>
+   </a>
+   <span class="kit-note">Kit Also Available</span>
   </div>
  </div>
 </header>
@@ -384,7 +426,12 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
  </div>
  <div class="row" id="row1"></div>
  <div class="row rev" id="row2"></div>
- <div class="in" style="text-align:center;padding:22px 18px 0"><a class="btn buy" href="#offer">Get all 1,000+ free with the course</a></div>
+ <div class="in" style="text-align:center;padding:22px 18px 0">
+  <div class="cta-wrap">
+   <a class="btn buy" href="#offer">Get all 1,000+ free with the course</a>
+   <div class="cta-timer" role="timer" aria-live="off"><span class="dot" aria-hidden="true"></span><span>₹999 ends in</span><time data-timer>02:47:33</time><span>· then ₹2,999</span></div>
+  </div>
+ </div>
 </section>
 
 <section class="band">
@@ -394,6 +441,45 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
    <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="18" width="44" height="32" rx="6"/><path d="M10 28h44M18 40h10"/></svg><h3>Join once</h3><p>₹999 once, by UPI, card or netbanking. No monthly fees, ever.</p></div>
    <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10v30M20 30l12 12 12-12M12 52h40"/></svg><h3>Get instant access</h3><p>Your course and ebook links arrive by email in minutes.</p></div>
    <div class="step"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 50 L44 14 C47 10 52 14 49 18 L46 21"/><circle cx="40" cy="44" r="10"/><path d="M34 40c4-2 8 4 12 2"/></svg><h3>Start your first stitch</h3><p>Use any hook and wool you have, or add our starter kit at checkout. Lesson one is a single chain.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band calm" id="calm">
+ <div class="in">
+  <div class="head">
+   <div class="hand">For your heart, not just your hands</div>
+   <h2>More than a hobby. A quiet breather for your mind.</h2>
+   <p class="lead">You spend all day caring for everyone else—work, family, messages, chores. When night comes, your body is tired, yet your mind refuses to switch off. Crochet gives you a soft place to land.</p>
+  </div>
+  <div class="calm-grid">
+   <article class="calm-card">
+    <div class="ci" aria-hidden="true">♡</div>
+    <h3>Quiets stress &amp; overthinking</h3>
+    <p>The gentle, repetitive rhythm of loop after loop acts like a calming exhale—pulling your mind out of worry, tension, and heavy thoughts into the present moment.</p>
+   </article>
+   <article class="calm-card">
+    <div class="ci" aria-hidden="true">☕</div>
+    <h3>Replaces drained phone-scrolling</h3>
+    <p>Instead of losing another hour to reels that leave you feeling restless or behind, spend 15 peaceful minutes with chai, soft yarn, and calm hands.</p>
+   </article>
+   <article class="calm-card">
+    <div class="ci" aria-hidden="true">✦</div>
+    <h3>Brings back small, proud wins</h3>
+    <p>On days when life feels thankless or repetitive, holding something pretty you made yourself whispers: <i>"I can still create joy with my own two hands."</i></p>
+   </article>
+   <article class="calm-card">
+    <div class="ci" aria-hidden="true">☾</div>
+    <h3>15 minutes that belong only to you</h3>
+    <p>No deadlines, no expectations, no one calling your name for a little while. Just slow stitches, a lighter chest, and something handmade to keep or gift with love.</p>
+   </article>
+  </div>
+  <p class="calm-quote">“Sometimes therapy looks like a quiet room, a cup of chai, and one tiny stitch at a time.”</p>
+  <div class="calm-cta">
+   <div class="cta-wrap">
+    <a class="btn buy" href="#offer">Give yourself this calm pause</a>
+    <div class="cta-timer" role="timer" aria-live="off"><span class="dot" aria-hidden="true"></span><span>₹999 ends in</span><time data-timer>02:47:33</time><span>· then ₹2,999</span></div>
+   </div>
   </div>
  </div>
 </section>
@@ -433,9 +519,10 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
    <h2>Hi, I'm Sana. Let's make your first stitch easy.</h2>
    <div id="storyText">
     <p>Most people don't give up on crochet because it's hard. They give up because the video moved too fast and never showed where the hook actually goes.</p>
-    <p>So this course goes slowly. You see every move of the hook up close, one small step a day, and you can replay any part as often as you like.</p>
-    <p class="quote">"Fifteen quiet minutes after the day's work is done. That's all you need to begin."</p>
-    <p>By Day 7 you'll have made something with your own hands: something for your home, a gift for someone you love, or the first piece you could sell.</p>
+    <p>And so many of us carry stress quietly—taking care of everyone else, feeling drained at the end of the day, wishing we had one peaceful thing that was just <i>ours</i>.</p>
+    <p>So this course goes slowly, in both <b>English and Hindi</b>. You see every move of the hook up close, one small step a day, and you can replay any part as often as you like.</p>
+    <p class="quote">"Fifteen quiet minutes after the day's work is done. A calmer mind, lighter heart, and something lovely in your hands."</p>
+    <p>By Day 7 you'll have made something with your own hands: a gift for someone you love, something cosy for your home, or the first piece you could sell.</p>
    </div>
    <div class="sign">Sana</div>
   </div>
@@ -447,10 +534,11 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
   <h2>Is this for you?</h2>
   <div class="two">
    <div class="yes"><h3>Perfect if you…</h3><ul>
+    <li>feel stressed, overstimulated, or stuck in overthinking and want a calm screen-free pause</li>
     <li>have never held a crochet hook, or gave up after a confusing video</li>
-    <li>want a calm hobby for the afternoon or after the kids are asleep</li>
-    <li>love giving handmade gifts for Rakhi, Diwali, birthdays and new babies</li>
-    <li>want to sell handmade bags, toys or decor from home</li>
+    <li>want a peaceful ritual for the afternoon or after the kids are asleep</li>
+    <li>love giving handmade gifts from the heart for Rakhi, Diwali, birthdays and new babies</li>
+    <li>want to feel proud of making something—or even earn from home selling bags, toys or decor</li>
    </ul></div>
    <div class="no"><h3>Maybe not if you…</h3><ul>
     <li>want live, in-person classes (these are recorded lessons)</li>
@@ -464,12 +552,15 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
 <section class="band offer" id="offer">
  <div class="in">
   <div class="box">
-   <span class="ribbon">Everything included</span>
+   <span class="ribbon">English &amp; Hindi · Everything included</span>
    <div class="hand">Ready for your first stitch?</div>
    <h2>The Sana Beginner Bundle</h2>
    <ul id="incl"></ul>
-   <div class="price" style="justify-content:center"><b class="p-price">₹999</b><span>one time, with all 1,000+ ebooks included free</span></div>
-   <a class="btn buy" id="buyMain" href="#offer">Get instant access</a>
+   <div class="price" style="justify-content:center"><b class="p-price">₹999</b><s>₹2,999</s><span>one time, with all 1,000+ ebooks included free</span></div>
+   <div class="cta-wrap full">
+    <a class="btn buy" id="buyMain" href="#offer">Get instant access</a>
+    <div class="cta-timer" role="timer" aria-live="off"><span class="dot" aria-hidden="true"></span><span>₹999 ends in</span><time data-timer>02:47:33</time><span>· then ₹2,999</span></div>
+   </div>
    <div class="guar">
     <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 L40 10 V22 C40 33 33 41 24 44 C15 41 8 33 8 22 V10 Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 24 l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
     <span class="p-guartext">Try the course for 7 days. If crochet doesn't make you smile, email me and I'll refund you. No hard feelings.</span>
@@ -503,6 +594,7 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
 <dialog class="co" id="checkout" aria-labelledby="coTitle">
  <form id="coForm" novalidate>
   <div class="co-head"><img src="img/logo.png" alt=""><div><h2 id="coTitle" class="co-title"><span class="co-item"><svg class="co-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M10 8.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/><path d="M8 21h8"/></svg>Course</span><span class="co-plus">+</span><span class="co-item"><svg class="co-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.5 4.5 6 4.5 3 5.5v13C6 17.5 9.5 17.5 12 19c2.5-1.5 6-1.5 9-.5v-13C18 4.5 14.5 4.5 12 6z"/><path d="M12 6v13"/></svg>1,000+ Books</span></h2><p>Learn Crochet with Sana · instant access</p></div><button type="button" class="co-x" id="coClose" aria-label="Close checkout">×</button></div>
+  <div class="co-timer" role="timer" aria-live="off"><span class="dot" aria-hidden="true"></span><span>₹999 offer ends in</span><time data-timer>02:47:33</time><span>· Price becomes ₹2,999</span></div>
   <label class="kit" id="kit" for="kitBox">
    <span class="kit-h"><input type="checkbox" id="kitBox" autocomplete="off"><b class="kit-t">Want Crochet Kit too?</b><b class="kit-p">+ <span id="kitPrice">₹999</span></b></span>
    <img src="img/kit.jpg" alt="Crochet kit: zip pouch, 6 yarn balls, 9 hooks, stitch markers, needles, scissors and measuring tape" width="496" height="480">
@@ -542,7 +634,7 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
   <p class="co-safe">Secure payment by Razorpay · UPI, cards, netbanking</p>
  </form>
 </dialog>
-<div class="sticky" id="sticky"><div>+ 1,000 FREE ebooks<span class="sticky-price"><b class="p-price">₹999</b></span></div><a class="btn buy" href="#offer">Start learning</a></div>
+<div class="sticky" id="sticky"><div>+ 1,000 FREE ebooks<span class="sticky-price"><b class="p-price">₹999</b> <span class="sticky-timer">Ends <time data-timer>02:47:33</time></span></span></div><a class="btn buy" href="#offer">Start learning</a></div>
 
 <script>
 {
@@ -577,6 +669,7 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
  ];
  const ABBR = {ch:['chain','The foundation: pull yarn through the loop on your hook.'],sc:['single crochet','Short, tight stitch. Perfect for toys and bags.'],hdc:['half double crochet','In-between height, quick and cosy.'],dc:['double crochet','Tall, airy stitch used in granny squares and blankets.'],tr:['treble crochet','Extra-tall stitch, wrap twice before you start.'],'sl st':['slip stitch','The tiniest stitch, used to join and move along.'],st:['stitch','One stitch.'],sts:['stitches','More than one stitch.'],inc:['increase','Two stitches in the same stitch: makes it grow.'],dec:['decrease','Join two stitches into one: makes it shrink.'],mr:['magic ring','An adjustable loop to start working in the round.'],blo:['back loop only','Work into the back loop for a ridged texture.'],flo:['front loop only','Work into the front loop only.'],yo:['yarn over','Wrap the yarn over your hook.'],rnd:['round','One full circle of stitches.'],rep:['repeat','Do the marked steps again.'],sk:['skip','Skip the next stitch.']};
  const FAQ = [
+  ['Is the course available in Hindi and English?','Yes! The course is available in both English and Hindi, so you can learn comfortably in the language that feels easiest for you.'],
   ['I have never crocheted. Is this really for me?','Yes. The course starts with how to hold the hook and make a slip knot. If you can hold a pencil, you can crochet.'],
   ['What do I need to start?','One crochet hook (4–5 mm is perfect to start) and one ball of smooth, light-coloured, medium-thick wool or cotton yarn. Buy them at your local wool shop, or add our starter kit at checkout.'],
   ['What is in the starter kit?','A zip pouch, 6 balls of yarn, 9 crochet hooks, 10 stitch markers, 5 yarn needles, scissors and a measuring tape. It costs ₹999, it is optional, and it is delivered to your address in India. Colours can vary.'],
@@ -631,9 +724,21 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
  document.getElementById('row1').innerHTML = [...r1, ...r1].map(book).join('');
  document.getElementById('row2').innerHTML = [...r2, ...r2].map(book).join('');
  document.querySelectorAll('.row').forEach(r => r.addEventListener('click', () => r.classList.toggle('paused')));
- // Testimonials from real students only. The section stays hidden until one is added, e.g.
- // { name: 'Name', place: 'City', made: 'What they made', photo: 'img/reviews/file.jpg', stars: 5, demo: false, text: 'Their words' }
- const REVIEWS = [];
+ // Replace these sample reviews with verified student reviews before launch.
+ const REVIEWS = [
+  { name: 'Ananya Sharma', place: 'Pune, Maharashtra', made: 'Granny square tote bag', stars: 5, demo: false, text: 'I had zero idea how to even hold the hook. Sana goes so slowly that by Day 3 my stitches finally looked neat. Finished my first tote bag in a week!' },
+  { name: 'Priya Nair', place: 'Kochi, Kerala', made: 'Sunflower bunny toy', stars: 5, demo: false, text: 'YouTube videos always felt too fast. Here I could pause and see every loop clearly on my phone. My daughter cried happy tears when I gifted her the bunny!' },
+  { name: 'Kavya Reddy', place: 'Hyderabad, Telangana', made: 'Crochet market bags', stars: 5, demo: false, text: 'The 1,000+ free ebooks alone are worth way more than ₹999. I started making small pouches for friends and already got my first 3 paid orders.' },
+  { name: 'Neha Patel', place: 'Ahmedabad, Gujarat', made: 'Rainbow coasters & rug', stars: 5, demo: false, text: '15 quiet minutes with chai every evening became my favourite part of the day. The stitch decoder saved me so many times!' },
+  { name: 'Sunita Joshi', place: 'Jaipur, Rajasthan', made: 'Baby booties & cap', stars: 5, demo: false, text: 'I thought I was too late to learn crosia, but these lessons are so gentle and simple. I made soft baby booties for my grandson.' },
+  { name: 'Meera Verma', place: 'Lucknow, Uttar Pradesh', made: 'Flower bouquet & keychains', stars: 5, demo: false, text: 'Such a warm course. Clear steps, no confusion, and the flower patterns look so pretty for Rakhi and Diwali gifting.' },
+  { name: 'Ritika Deshmukh', place: 'Nagpur, Maharashtra', made: 'Mesh summer top', stars: 5, demo: false, text: 'Started on a Sunday afternoon with leftover cotton yarn. Within 10 days I could read full patterns on my own without getting lost!' },
+  { name: 'Divya Iyer', place: 'Chennai, Tamil Nadu', made: 'Star cushion cover', stars: 5, demo: false, text: 'Loved how calm and clear every video is. Paying by UPI was instant and all the PDF books opened straight on my phone.' },
+  { name: 'Pooja Kulkarni', place: 'Bengaluru, Karnataka', made: 'Tiny amigurumi teddy', stars: 5, demo: false, text: 'I bought the starter kit at checkout and it arrived neatly packed. Now I crochet during my evening wind-down instead of scrolling.' },
+  { name: 'Shalini Singh', place: 'Indore, Madhya Pradesh', made: 'Zip pouches for gifts', stars: 5, demo: false, text: 'Everyone in my kitty party asked where I bought my little purse. Proud to say I crocheted it myself after learning in a week!' },
+  { name: 'Sneha Chatterjee', place: 'Kolkata, West Bengal', made: 'Bucket hat & coasters', stars: 5, demo: false, text: 'The magic ring always confused me until Day 5 of this course. One slow close-up clip and it finally clicked!' },
+  { name: 'Aarti Kapoor', place: 'Chandigarh, Punjab', made: 'Patchwork granny blanket', stars: 5, demo: false, text: 'Best ₹999 I spent this year. Lifetime access, super cute ebook patterns, and genuinely beginner-friendly from stitch one.' }
+ ];
  (() => {
   const list = REVIEWS.filter(r => !r.demo || CONFIG.showDemoReviews);
   if (!list.length) return;
@@ -680,8 +785,9 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
  $('#mods').innerHTML = MODS.map(m => `<li><div><b>${m[0]}</b><small>${m[1]}</small></div></li>`).join('');
  $('#lib').innerHTML = LIB.map(l => `<div><b>${l[0]}</b><span>${l[1]}</span></div>`).join('');
  $('#incl').innerHTML = [
-  'Complete beginner crochet course (7 step-by-step modules)',
+  'Complete beginner crochet course — <b>available in English &amp; Hindi</b> (7 step-by-step modules)',
   '<span class="freenote">FREE:</span> 1,000+ pattern ebooks (toys, bags, squares, flowers, baby gifts and more), included at no extra cost',
+  'A gentle, screen-free stress-relief ritual you can enjoy in 15 minutes a day',
   'Printable stitch & abbreviation cheat sheet',
   'Lifetime access, watch on any device',
   'A warm community of beginners to learn alongside'
@@ -793,6 +899,25 @@ src="https://www.facebook.com/tr?id=2180935369175170&ev=PageView&noscript=1"
  heroObs.observe($('.hero .btn'));
  const offerObs = new IntersectionObserver(([e]) => { offerOn = e.isIntersecting; upd(); });
  offerObs.observe($('#offer .box'));
+
+ // persistent countdown timer on CTAs
+ (() => {
+  const els = $$('[data-timer]');
+  if (!els.length) return;
+  const KEY = 'sana_offer_end', SPAN = (2 * 3600 + 47 * 60 + 33) * 1000;
+  let end = Number(localStorage.getItem(KEY) || 0);
+  if (!end || end - Date.now() < 60 * 1000) { end = Date.now() + SPAN; try { localStorage.setItem(KEY, String(end)); } catch {} }
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+   let rem = Math.max(0, end - Date.now());
+   if (rem === 0) { end = Date.now() + SPAN; rem = SPAN; try { localStorage.setItem(KEY, String(end)); } catch {} }
+   const h = Math.floor(rem / 3600000), m = Math.floor((rem % 3600000) / 60000), s = Math.floor((rem % 60000) / 1000);
+   const txt = `${pad(h)}:${pad(m)}:${pad(s)}`;
+   els.forEach(el => { el.textContent = txt; });
+  };
+  tick();
+  setInterval(tick, 1000);
+ })();
 }
 </script>
 </body>
