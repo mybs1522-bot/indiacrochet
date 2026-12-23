@@ -25,10 +25,69 @@ a{color:inherit}
 nav{position:sticky;top:0;z-index:20;background:var(--cream)}
 nav a{display:inline-flex;align-items:center;gap:10px;padding:8px 0 10px;font:700 21px/1 var(--disp);text-decoration:none}
 nav img{width:42px;height:42px;border-radius:50%}
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:14px 30px 11px;border:0;border-radius:14px;background:var(--rani);color:#fff;font:800 21px/1.1 var(--disp);text-decoration:none;text-align:center;cursor:pointer;transition:transform .2s var(--ease)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:14px 30px 11px;border:0;border-radius:14px;background:var(--rani);color:#fff;font:800 21px/1.1 var(--disp);text-decoration:none;text-align:center;cursor:pointer;transition:transform .2s var(--ease);animation:btnpulse 2.8s ease-in-out infinite}
 .btn::after{content:"";position:absolute;inset:5px;border:2px dashed #ffffff80;border-radius:10px;pointer-events:none}
-.btn:active{transform:scale(.97)}
+.btn:active{transform:scale(.97);animation:none}
+.btn[disabled]{animation:none}
+@keyframes btnpulse{0%,100%{transform:scale(1);box-shadow:0 4px 14px #b80f562e}50%{transform:scale(1.035);box-shadow:0 8px 24px #b80f5652}}
+.ctimer{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 14px;border-radius:999px;background:var(--haldi);color:var(--ink);font:700 15px/1.2 var(--body);font-variant-numeric:tabular-nums;box-shadow:0 2px 10px #b80f561a}
+.ctimer b{font-weight:800;color:#fff;background:var(--rani);padding:2px 8px;border-radius:999px;animation:tpulse 1.6s ease-in-out infinite}
+@keyframes tpulse{0%,100%{opacity:1}50%{opacity:.82}}
+.hero-offer{margin:18px 0 -8px}
+.offer-timer{display:flex;justify-content:center;margin:20px 0 -12px}
+.offer-timer .ctimer{background:var(--pink2);border:1.5px dashed var(--rani)}
+.trust-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin:14px auto 0;max-width:560px;font-size:15px;font-weight:700;color:var(--ink)}
+.trust-row span{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.trust-row svg{width:15px;height:15px;color:var(--mor);flex:none}
+.pay-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px;font-size:13px;font-weight:700;color:var(--soft)}
+.pay-strip span{background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:6px}
+.guar-box{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:14px;background:#eef8f7;border:1.5px solid #b5ddd9;color:var(--mor);font-size:15px;line-height:1.35;font-weight:600;text-align:left}
+.guar-box svg{width:24px;height:24px;flex:none}
+.mid-cta{text-align:center;padding:34px 20px;margin-top:34px;border-radius:22px;background:#fff;border:2px dashed var(--rani)}
+.mid-cta h3{font-size:clamp(24px,6.4vw,32px);line-height:1.15;color:var(--ink);margin-bottom:8px}
+.mid-cta .ctimer{margin-bottom:14px}
+.mid-cta-row{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.mid-cta .price{font-size:44px}
+.faq-cta{text-align:center;margin-top:30px;padding:24px 20px;border-radius:20px;background:#fff;border:1.5px solid var(--line)}
+.faq-cta p{font-weight:700;font-size:19px;margin-bottom:10px}
+.faq-cta .ctimer{margin-bottom:12px}
+.showcase{padding:36px 0 0;text-align:center}
+.showcase h2{font-size:clamp(28px,7.6vw,42px);line-height:1.1;color:var(--rani);margin-bottom:6px}
+.showcase .sh-sub{font-size:20px;font-weight:700;color:var(--soft);margin:0 auto 18px}
+.showcase img{width:100%;height:auto;mix-blend-mode:multiply}
+.reviews{background:#fffaf0;padding:44px 0 52px}
+.reviews-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px}
+.reviews-head h2{font-size:clamp(28px,7.6vw,42px);line-height:1.1;color:var(--rani)}
+.reviews-head p{font-size:17px;color:var(--soft);margin-top:4px}
+.rev-arrows{display:flex;gap:8px;flex:none}
+.rev-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:800 18px/1 var(--disp);cursor:pointer;display:grid;place-items:center}
+.rev-btn:hover{border-color:var(--rani);color:var(--rani)}
+.rev-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rev-track::-webkit-scrollbar{display:none}
+.rev-card{flex:0 0 min(84vw,320px);scroll-snap-align:start;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px 18px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:0 4px 16px #34102b0d}
+.rev-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rev-top b{font:700 18px/1.2 var(--disp);color:var(--ink)}
+.rev-stars{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;background:var(--haldi);color:var(--ink);font:800 13px/1.2 var(--body);white-space:nowrap}
+.rev-quote{font-size:16px;line-height:1.48;color:var(--ink)}
+.rev-meta{font-size:14px;font-weight:700;color:var(--soft)}
+.rev-shots{width:100%;height:auto;margin-top:24px}
+.co-ends{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:var(--haldi);color:var(--ink);border-radius:12px;padding:9px 14px;font:700 15px/1.2 var(--body);text-align:center;font-variant-numeric:tabular-nums}
+.co-ends b{background:var(--rani);color:#fff;padding:2px 8px;border-radius:999px;font-weight:800;animation:tpulse 1.6s ease-in-out infinite}
+.co-perks{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--ink)}
+.co-perks span{display:flex;align-items:center;gap:5px}
+.co-perks svg{width:14px;height:14px;color:var(--mor);flex:none}
+.co-guar{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border-radius:10px;background:#eef8f7;color:var(--mor);font-size:14px;font-weight:700;margin:0;text-align:center}
+.co-guar svg{width:16px;height:16px;flex:none}
+.kit-badge{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:6px;background:var(--haldi);color:var(--ink);font:800 11px/1.3 var(--body);text-transform:uppercase;letter-spacing:.03em;vertical-align:middle}
+.sticky-cta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.sticky-cta .ctimer{padding:2px 9px;font-size:12px}
+.sticky-cta .ctimer b{padding:1px 6px}
 .price{font:800 54px/1 var(--disp);color:var(--rani)}
+.price-wrap{display:inline-flex;align-items:baseline;justify-content:center;gap:10px}
+.was{font:700 22px/1 var(--disp);color:var(--soft);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--rani);opacity:.78}
+.box .was{font-size:30px}
+.sticky .was{font-size:18px}
+.off-tag{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--mor);color:#fff;font:800 13px/1.2 var(--body);vertical-align:middle}
 
 /* 1. video, then one clear line */
 .top{text-align:center;padding-bottom:56px}
@@ -173,13 +232,13 @@ dialog.co::backdrop{background:#34102bcc}
 .co-lang label:has(input:checked)::before{border-color:var(--rose);background:var(--rose);box-shadow:inset 0 0 0 3px var(--pink2)}
 .co-title,.kit-t,.kit-p,.co-ship-t,.co-bill .tot{font-family:var(--disp)}
 .co-title{font-size:23px}.co-head p{font-weight:500}.co-lab{font-weight:700}.co-hint,.co-safe{font-weight:500}
-.co-ends{background:var(--haldi);border-radius:12px;padding:10px 14px;font-weight:500;text-align:center;max-width:none}
 .kit{grid-template-columns:72px 1fr;gap:10px 14px}.kit-d{line-height:1.35}
 .co [aria-invalid=true]{border-color:var(--err);border-width:2px;background:#fff}
 .co-ferr{color:var(--err);font-weight:700;font-size:16px;line-height:1.3;margin:0}
 .co-err:empty{display:none}
 
 
+@media(max-width:600px){.buyrow,.mid-cta-row{flex-direction:column;gap:12px}.buyrow .btn,.mid-cta-row .btn{width:100%;max-width:320px;white-space:nowrap}}
 @media(max-width:480px){.co-head img{display:none}.co-head .co-title{font-size:18px;gap:5px;flex-wrap:nowrap;white-space:nowrap}.co-ic{width:17px;height:17px}.kit-h{font-size:16px;gap:8px}.buyrow .btn{padding-inline:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
@@ -212,8 +271,14 @@ fbq('track', 'PageView');
  <div class="in">
   <h1>Sirf <em>7 din</em> mein crochet seekhiye</h1>
   <p class="sub">Ghar baithe, roz 15 minute. Bilkul zero se.</p>
-  <div class="buyrow"><span class="price p-price">₹399</span><a class="btn buy" href="#offer" role="button">Shuru karein</a></div>
-  <p class="small">Hindi + English · UPI se pay · <span class="p-guar">7 din refund</span></p>
+  <div class="hero-offer"><span class="ctimer" aria-live="off">Christmas Offer · Ends in <b class="t-left">1:24:56</b></span></div>
+  <div class="buyrow"><span class="price-wrap"><s class="was">₹1,999</s><span class="price p-price">₹399</span></span><a class="btn buy" href="#offer" role="button">Course Download</a></div>
+  <div class="trust-row">
+   <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>Instant Access</span>
+   <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>1,000+ Ebooks FREE</span>
+   <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg><span class="p-guar" style="display:inline;border:0;padding:0;background:none">7-Day Refund</span></span>
+   <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>UPI Safe</span>
+  </div>
  </div>
 </header>
 
@@ -232,6 +297,17 @@ fbq('track', 'PageView');
   <div class="saath">
    <h3>Humare saath milkar aage badhein</h3>
    <p>Seekhne ke baad aap apna crochet bechna bhi shuru kar sakte hain. Platform hum aapko denge.</p>
+  </div>
+  <div class="showcase" id="showcase">
+   <h2>Aap bhi yeh sab bana sakti hain</h2>
+   <p class="sh-sub">Humare students ki tarah</p>
+   <img src="img/projects-collage.jpg" alt="Crochet projects ka collage: granny squares, sunflower coasters, teddy bear, bunny toys, tote bag, crochet roses, baby booties, pouches aur phone sling" width="1024" height="438" loading="lazy">
+  </div>
+  <div class="mid-cta">
+   <span class="ctimer" aria-live="off">Christmas Offer · Ends in <b class="t-left">1:24:56</b></span>
+   <h3>Aaj shuru karein, 7 din mein seekhein</h3>
+   <div class="mid-cta-row"><span class="price-wrap"><s class="was">₹1,999</s><span class="price p-price">₹399</span></span><a class="btn buy" href="#offer" role="button">Course Download</a></div>
+   <div class="pay-strip"><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>UPI</span><span>Cards</span><span>Razorpay Secure</span></div>
   </div>
  </div>
 </section>
@@ -282,19 +358,32 @@ fbq('track', 'PageView');
  </div>
 </section>
 
+<section class="reviews" id="reviews">
+ <div class="in">
+  <div class="reviews-head">
+   <div><h2>Students ne kya kaha</h2><p>7-day course complete karne ke baad ke reviews</p></div>
+   <div class="rev-arrows"><button type="button" class="rev-btn" id="revPrev" aria-label="Previous review">‹</button><button type="button" class="rev-btn" id="revNext" aria-label="Next review">›</button></div>
+  </div>
+  <div class="rev-track" id="revTrack" tabindex="0" aria-label="Student reviews"></div>
+  <img class="rev-shots" src="img/student-chats.png" alt="Students ke WhatsApp feedback screenshots" width="1024" height="700" loading="lazy">
+ </div>
+</section>
+
 <section class="offer" id="offer">
  <div class="in"><div class="box">
   <h2>Ab aapki kahani shuru karein</h2>
-  <p class="price p-price">₹399</p>
-  <p class="once">Bas ek baar. Koi monthly fees nahi.</p>
+  <p class="price"><span class="price-wrap"><s class="was">₹1,999</s><span class="p-price">₹399</span></span></p>
+  <p class="once"><span class="off-tag">80% OFF</span> · Bas ek baar. Koi monthly fees nahi.</p>
   <ul class="pts">
    <li>7 din ka video course, Hindi ya English mein</li>
    <li>1,000+ pattern ebooks bilkul free</li>
    <li>Phone par dekhiye, jab time mile</li>
    <li>Hamesha ke liye aapka</li>
   </ul>
-  <a class="btn buy" href="#offer" role="button">Abhi shuru karein</a>
-  <p class="small p-guartext">7 din try kijiye. Pasand na aaye toh email kijiye, paise wapas.</p>
+  <div class="offer-timer"><span class="ctimer" aria-live="off">Christmas Offer · Ends in <b class="t-left">1:24:56</b></span></div>
+  <a class="btn buy" href="#offer" role="button">Course Download</a>
+  <div class="pay-strip"><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>UPI</span><span>Cards</span><span>Netbanking</span></div>
+  <div class="guar-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span class="p-guartext"><b>7 din risk-free guarantee:</b> Try kijiye. Pasand na aaye toh email kijiye, poore paise wapas.</span></div>
   <p class="small p-help" hidden>Koi sawaal? <a class="p-mail"></a></p>
  </div></div>
 </section>
@@ -307,20 +396,31 @@ fbq('track', 'PageView');
   <details><summary>Course kaise milega?</summary><p>Payment hote hi links screen par khul jaate hain, aur email par bhi aate hain. Course online hai, ghar par sirf kit aati hai.</p></details>
   <details><summary>Payment kaise karun?</summary><p>UPI (Google Pay, PhonePe, Paytm), card ya netbanking se. Payment Razorpay se hota hai.</p></details>
   <details><summary>Pasand nahi aaya toh?</summary><p>7 din ke andar email kijiye, course ke paise wapas mil jayenge.</p></details>
+  <div class="faq-cta">
+   <p>Ab bas pehla kadam uthaiye</p>
+   <div><span class="ctimer" aria-live="off">Christmas Offer · Ends in <b class="t-left">1:24:56</b></span></div>
+   <a class="btn buy" href="#offer" role="button">Course Download</a>
+  </div>
  </div>
 </section>
 </main>
 <footer><div class="in">
  <p>Crochet with Sana. Course aur ebooks digital hain. Kit sirf India mein deliver hoti hai.</p>
- <p>Is page ki kahani, video aur tasveerein samjhane ke liye banayi gayi hain.</p>
  <p class="p-help" hidden>Help: <a class="p-mail"></a></p>
 </div></footer>
 
-<div class="sticky" id="sticky"><span class="price p-price">₹399</span><a class="btn buy" href="#offer" role="button">Shuru karein</a></div>
+<div class="sticky" id="sticky"><span class="price-wrap"><s class="was">₹1,999</s><span class="price p-price">₹399</span></span><div class="sticky-cta"><span class="ctimer" aria-live="off">Christmas Offer · <b class="t-left">1:24:56</b></span><a class="btn buy" href="#offer" role="button">Course Download</a></div></div>
 
 <dialog class="co" id="checkout" aria-labelledby="coTitle">
  <form id="coForm" novalidate>
   <div class="co-head"><img src="img/logo.png" alt=""><div><h2 id="coTitle" class="co-title"><span class="co-item"><svg class="co-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M10 8.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/><path d="M8 21h8"/></svg>Course</span><span class="co-item"><span class="co-plus">+</span><svg class="co-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.5 4.5 6 4.5 3 5.5v13C6 17.5 9.5 17.5 12 19c2.5-1.5 6-1.5 9-.5v-13C18 4.5 14.5 4.5 12 6z"/><path d="M12 6v13"/></svg>1,000+ Books</span></h2><p>Payment ke turant baad access</p></div><button type="button" class="co-x" style="display:grid;place-items:center" id="coClose" aria-label="Close checkout"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+  <div class="co-ends" aria-live="off">Christmas Offer · Ends in <b class="t-left">1:24:56</b></div>
+  <div class="co-perks">
+   <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>7-Day Video Course</span>
+   <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>1,000+ Ebooks FREE</span>
+   <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>Lifetime Access</span>
+   <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>Instant Download</span>
+  </div>
   <div class="co-sec">
    <span class="co-lab" id="coLangLab">Course kis language mein chahiye?</span>
    <div class="co-lang" role="radiogroup" aria-labelledby="coLangLab">
@@ -329,7 +429,7 @@ fbq('track', 'PageView');
    </div>
   </div>
   <div class="co-sec">
-   <label class="co-lab" for="coName">Aapka naam</label>
+   <label class="co-lab" for="coName">Name</label>
    <input id="coName" name="name" autocomplete="name" maxlength="80">
   </div>
   <div class="co-sec">
@@ -342,7 +442,7 @@ fbq('track', 'PageView');
    <span class="co-hint">Course aur ebooks ke links isi email par aayenge</span>
   </div>
   <label class="kit" id="kit" for="kitBox">
-   <span class="kit-h"><input type="checkbox" id="kitBox" autocomplete="off"><b class="kit-t">Want Crochet Kit too?</b><b class="kit-p">+ <span id="kitPrice">₹999</span></b></span>
+   <span class="kit-h"><input type="checkbox" id="kitBox" autocomplete="off"><b class="kit-t">Crochet Kit Chahiye? <span class="kit-badge">Best Add-on</span></b><b class="kit-p">+ <span id="kitPrice">₹999</span></b></span>
    <img src="img/kit.jpg" alt="Crochet kit: zip pouch, 6 yarn balls, 9 hooks, stitch markers, needles, scissors and measuring tape" width="496" height="480">
    <span class="kit-d">9 hooks, 6 yarn balls, markers, needles, scissors, tape aur pouch. Seedha aapke ghar.</span>
   </label>
@@ -363,8 +463,9 @@ fbq('track', 'PageView');
    <div class="tot"><span>Total</span><b id="billTotal" aria-live="polite">₹399</b></div>
   </div>
   <p class="co-err" id="coErr" role="alert"></p>
-  <button class="btn pink" id="coPay" type="submit">Pay ₹399</button>
-  <p class="co-safe">Razorpay se secure payment · UPI, card, netbanking</p>
+  <button class="btn pink" id="coPay" type="submit">Unlock Course Now · ₹399</button>
+  <p class="co-guar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>7-Day Money-Back Guarantee · No Risk</p>
+  <p class="co-safe">Razorpay se secure payment · GPay, PhonePe, Paytm, Card</p>
   <p class="co-safe p-help" hidden>Koi sawaal? <a class="p-mail"></a></p>
  </form>
 </dialog>
@@ -403,7 +504,7 @@ fbq('track', 'PageView');
    $('#kitPrice').textContent = inr(prices.kit);
    $('#coShip').hidden = $('#billKit').hidden = !kit;
    $('#billCourse').textContent = inr(prices.course); $('#billKitAmt').textContent = inr(prices.kit); $('#billTotal').textContent = inr(total());
-   if (!busy) pay.textContent = 'Pay ' + inr(total());
+   if (!busy) pay.textContent = 'Unlock Course Now · ' + inr(total());
   };
   const setBusy = b => { busy = b; pay.disabled = kitBox.disabled = b; if (b) pay.textContent = 'Payment khul raha hai…'; else draw(); };
   kitBox.addEventListener('change', () => { kit = kitBox.checked; err.textContent = ''; clearField(); draw(); });
@@ -472,6 +573,67 @@ fbq('track', 'PageView');
  // sticky buy bar on phones, hidden while a buy button is already on screen
  const bar = $('#sticky'), shown = new Set(), io = new IntersectionObserver(es => { es.forEach(e => shown[e.isIntersecting ? 'add' : 'delete'](e.target)); bar.classList.toggle('on', !shown.size && scrollY > 200); });
  [$('.top .btn'), $('.box')].forEach(e => io.observe(e));
+
+ // evergreen 1:24:56 countdown timer on CTA buttons
+ {
+  const KEY = 'cws_offer_end_1h24', DUR = (1 * 3600 + 24 * 60 + 56) * 1000, els = $$('.t-left');
+  const getEnd = () => {
+   try {
+    const saved = Number(localStorage.getItem(KEY));
+    if (saved > Date.now()) return saved;
+    const next = Date.now() + DUR;
+    localStorage.setItem(KEY, String(next));
+    return next;
+   } catch { return Date.now() + DUR; }
+  };
+  let end = getEnd();
+  const tick = () => {
+   let rem = end - Date.now();
+   if (rem <= 0) { end = Date.now() + DUR; rem = DUR; try { localStorage.setItem(KEY, String(end)); } catch {} }
+   const total = Math.ceil(rem / 1000), h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), sec = total % 60;
+   const txt = `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+   els.forEach(el => { el.textContent = txt; });
+  };
+  tick();
+  setInterval(tick, 1000);
+ }
+
+ // sliding student reviews carousel
+ {
+  const REVIEWS = [
+   ['Priya Sharma', 'Delhi', "Honestly didn't expect to learn so much in just 7 days. I had zero experience with crochet, but the lessons were explained very nicely. Now I can make basic flowers and patterns on my own. Really happy!"],
+   ['Neha Verma', 'Jaipur', "Bahut acha course hai! Mujhe pehle crochet bilkul nahi aata tha. Videos dekh kar step by step seekha aur ab khud se small designs bana leti hoon. Paisa vasool course."],
+   ['Ananya Gupta', 'Lucknow', "I enrolled because I wanted a creative hobby. The teaching is simple and beginner friendly. I especially liked that I could pause and repeat the videos whenever I got stuck."],
+   ['Riya Malhotra', 'Mumbai', "7 din mein itna kuch seekh jaungi socha nahi tha. Starting mein stitches samajhne mein thoda time laga but ab practice se kaafi improvement aa gayi hai. Loved the experience!"],
+   ['Kavya Nair', 'Kochi', "Very well structured course. I liked how every technique was demonstrated instead of just explaining it theoretically. I have already started working on my own little crochet projects."],
+   ['Pooja Singh', 'Bhopal', "Maine course sirf hobby ke liye join kiya tha but ab lag raha hai ki isse small business bhi start kar sakti hoon. Teaching simple hai aur beginners ke liye perfect hai."],
+   ['Mehak Arora', 'Chandigarh', "I was always fascinated by handmade crochet products. Finally decided to learn it myself. The course made things much easier than I expected. Definitely a lovely learning experience."],
+   ['Sneha Patel', 'Ahmedabad', "Bahut hi easy language mein sikhaya hai. Mujhe laga tha crochet difficult hoga but lessons follow karne ke baad confidence aa gaya. Especially flower making bahut achha laga."],
+   ['Ishita Roy', 'Kolkata', "Completed the 7-day course and I'm genuinely happy with what I learned. The best part is learning at my own pace. No pressure, no complicated explanations. Just clear instructions."],
+   ['Aditi Mishra', 'Kanpur', "Starting mein hook pakadna bhi nahi aata tha 😂 Ab basic crochet designs bana leti hoon. Videos kaafi helpful hain aur baar baar dekh sakte hain. Worth joining!"],
+   ['Simran Kaur', 'Amritsar', "Such a peaceful and productive way to spend my free time. I enjoyed every lesson and loved seeing my progress throughout the week. Looking forward to making more designs."],
+   ['Nidhi Agarwal', 'Indore', "Course kaafi detailed hai considering ki ye 7 days ka hai. Mujhe basic techniques samajh aa gayi hain aur ab main YouTube par random videos search nahi karti. Everything is organised."],
+   ['Tanvi Desai', 'Pune', "I joined with absolutely no knowledge of crochet. The demonstrations helped me understand the process much better. A good starting point for anyone interested in handmade crafts."],
+   ['Muskan Khan', 'Hyderabad', "Finally completed my first crochet project! ❤️ Thoda patience zaroor chahiye but course mein sab kuch achhe se explain kiya hai. Beginners definitely try kar sakte hain."]
+  ];
+  const track = $('#revTrack');
+  track.innerHTML = REVIEWS.map(([name, meta, text]) =>
+   `<article class="rev-card"><div><div class="rev-top"><b>${name}</b></div><p class="rev-quote">“${text}”</p></div><div class="rev-meta">${meta}</div></article>`
+  ).join('');
+  const stepBy = () => (track.querySelector('.rev-card')?.offsetWidth || 320) + 14;
+  $('#revPrev').addEventListener('click', () => track.scrollBy({ left: -stepBy(), behavior: 'smooth' }));
+  $('#revNext').addEventListener('click', () => track.scrollBy({ left: stepBy(), behavior: 'smooth' }));
+  let paused = false;
+  ['mouseenter', 'touchstart', 'focusin'].forEach(ev => track.addEventListener(ev, () => { paused = true; }, { passive: true }));
+  ['mouseleave', 'touchend', 'focusout'].forEach(ev => track.addEventListener(ev, () => { paused = false; }, { passive: true }));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+   setInterval(() => {
+    if (paused) return;
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 8) track.scrollTo({ left: 0, behavior: 'smooth' });
+    else track.scrollBy({ left: stepBy(), behavior: 'smooth' });
+   }, 4200);
+  }
+ }
 
  // ===== yarn-ball line + granny square that is crocheted while you scroll =====
  {
