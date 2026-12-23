@@ -5,11 +5,13 @@ import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 const env = (k, d = '') => process.env[k] || d;
 const paise = (k, d) => { const n = parseInt(env(k), 10); return n >= 100 ? n : d; };
 
-// Prices are decided here on the server, never by the browser. Razorpay amounts are in paise: 99900 = ₹999.
+// Prices are decided here on the server, never by the browser. Razorpay amounts are in paise: 39900 = ₹399.
 export const PRODUCT = 'crochet-course-in';
 export const CURRENCY = 'INR';
-export const COURSE = paise('COURSE_PRICE_PAISE', 99900);
+export const COURSE = paise('COURSE_PRICE_PAISE', 39900);
 export const KIT = paise('KIT_PRICE_PAISE', 99900);
+// Public help address: shown on the page, in buyers' emails, and where kit orders go unless ORDERS_EMAIL is set.
+export const SUPPORT = env('SUPPORT_EMAIL', 'hello@learncrochet.org');
 export const KIT_ITEMS = 'Zip pouch, 6 yarn balls, 9 crochet hooks, 10 stitch markers, 5 yarn needles, scissors, measuring tape';
 
 export const json = (data, status = 200) =>
@@ -83,7 +85,7 @@ async function sendMail(to, subject, html, replyTo) {
 // Buyer's email: course + ebooks links, and the kit's delivery address if they ordered one.
 export async function sendAccessEmail(order) {
   const n = order.notes, { courseUrl, ebooksUrl } = access();
-  const site = env('SITE_URL').replace(/\/$/, ''), support = env('SUPPORT_EMAIL');
+  const site = env('SITE_URL').replace(/\/$/, '');
   const btn = (href, label) => `<a href="${esc(href)}" style="display:inline-block;background:#c4546c;color:#fff;font-weight:800;text-decoration:none;padding:14px 26px;border-radius:999px;margin:6px 0">${esc(label)}</a>`;
   const buttons = ebooksUrl
     ? `${btn(courseUrl, 'Open the course')}<br>${btn(ebooksUrl, 'Get the 1,000+ ebooks')}`
@@ -96,15 +98,14 @@ export async function sendAccessEmail(order) {
   ${hasKit(order) ? `<div style="background:#fbeaec;border-radius:14px;padding:14px 18px;margin:16px 0"><b>Your Crochet Starter Kit is ordered</b><br>${esc(KIT_ITEMS)}.<br><br><b>Delivering to:</b><br>${addressHtml(n)}<br><br>Something wrong in the address? Reply to this email straight away.</div>` : ''}
   <p style="font-size:14px;color:#6e4f56">Order ${esc(order.id)} · Paid ${esc(rupees(order.amount))}</p>
   ${site ? `<p>Lost this email later? Your access page: <a href="${esc(site)}/thank-you.html?order_id=${esc(order.id)}">open it here</a>.</p>` : ''}
-  ${support ? `<p>Questions? Just reply or write to <a href="mailto:${esc(support)}">${esc(support)}</a>.</p>` : ''}
+  <p>Questions? Just reply or write to <a href="mailto:${esc(SUPPORT)}">${esc(SUPPORT)}</a>.</p>
   <p style="font-family:Caveat,cursive;font-size:24px;color:#c4546c">Happy hooking, Sana</p></div>`;
-  await sendMail(n.email, 'Your crochet course is ready 🧶', html, support);
+  await sendMail(n.email, 'Your crochet course is ready 🧶', html, SUPPORT);
 }
 
 // Seller's email: what to pack and where to send it.
 async function sendKitOrderEmail(order) {
-  const to = env('ORDERS_EMAIL', env('SUPPORT_EMAIL')), n = order.notes;
-  if (!to) throw new Error('ORDERS_EMAIL is not set, so nobody was told to ship ' + order.id);
+  const to = env('ORDERS_EMAIL', SUPPORT), n = order.notes;
   await sendMail(to, `Ship 1 crochet kit: ${n.name}, ${n.city}`,
     `<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>New kit order</h2><p><b>Pack:</b> ${esc(KIT_ITEMS)}</p><p><b>Ship to:</b><br>${addressHtml(n)}</p><p><b>Email:</b> ${esc(n.email)}<br><b>Order:</b> ${esc(order.id)}<br><b>Paid:</b> ${esc(rupees(order.amount))}</p></div>`, n.email);
 }
