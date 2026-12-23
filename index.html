@@ -71,11 +71,11 @@ nav img{width:42px;height:42px;border-radius:50%}
 .rev-quote{font-size:16px;line-height:1.48;color:var(--ink)}
 .rev-meta{font-size:14px;font-weight:700;color:var(--soft)}
 .rev-shots{width:100%;height:auto;margin-top:24px}
-.co-ends{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:var(--haldi);color:var(--ink);border-radius:12px;padding:9px 14px;font:700 15px/1.2 var(--body);text-align:center;font-variant-numeric:tabular-nums}
-.co-ends b{background:var(--rani);color:#fff;padding:2px 8px;border-radius:999px;font-weight:800;animation:tpulse 1.6s ease-in-out infinite}
-.co-perks{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--ink)}
-.co-perks span{display:flex;align-items:center;gap:5px}
-.co-perks svg{width:14px;height:14px;color:var(--mor);flex:none}
+.co-ends{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;background:var(--haldi);color:var(--ink);border-radius:10px;padding:6px 10px;font:700 13.5px/1.2 var(--body);text-align:center;font-variant-numeric:tabular-nums}
+.co-ends b{background:var(--rani);color:#fff;padding:1px 7px;border-radius:999px;font-weight:800;animation:tpulse 1.6s ease-in-out infinite}
+.co-perks{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;font-size:13px;font-weight:700;color:var(--mor);line-height:1.25}
+.co-perks span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.co-perks svg{width:13px;height:13px;color:var(--mor);flex:none}
 .co-guar{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border-radius:10px;background:#eef8f7;color:var(--mor);font-size:14px;font-weight:700;margin:0;text-align:center}
 .co-guar svg{width:16px;height:16px;flex:none}
 .kit-badge{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:6px;background:var(--haldi);color:var(--ink);font:800 11px/1.3 var(--body);text-transform:uppercase;letter-spacing:.03em;vertical-align:middle}
@@ -188,7 +188,7 @@ dialog.co{border:0;padding:0;width:min(480px,calc(100vw - 20px));max-height:calc
 dialog.co[open]{animation:up .4s var(--ease)}
 @keyframes up{from{opacity:0;transform:translateY(26px)}}
 dialog.co::backdrop{background:#34102bcc}
-.co form{padding:24px clamp(18px,5vw,30px) 22px;display:grid;gap:17px}
+.co form{padding:18px clamp(16px,5vw,26px) 18px;display:grid;gap:12px}
 .co-head{display:flex;align-items:flex-start;gap:12px}
 .co-head img{width:48px;height:48px;border-radius:50%;flex:none}
 .co-head h2,.co-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:20px;line-height:1.2;margin:0}
@@ -197,9 +197,9 @@ dialog.co::backdrop{background:#34102bcc}
 .co-plus{color:var(--rose);font-weight:800}
 .co-head p{margin:2px 0 0;color:var(--soft);font-size:16px;font-weight:700}
 .co-x{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
-.co input,.co select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.co input,.co select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 .co input:focus,.co select:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 3px color-mix(in srgb,var(--rose) 25%,transparent)}
-.co-sec{display:grid;gap:8px}
+.co-sec{display:grid;gap:5px}
 .co-lab{font-weight:800;font-size:16px}
 .co-hint{color:var(--soft);font-size:15px;font-weight:600;margin-top:-2px}
 .co-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -416,10 +416,10 @@ fbq('track', 'PageView');
   <div class="co-head"><img src="img/logo.png" alt=""><div><h2 id="coTitle" class="co-title"><span class="co-item"><svg class="co-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M10 8.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/><path d="M8 21h8"/></svg>Course</span><span class="co-item"><span class="co-plus">+</span><svg class="co-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9.5 4.5 6 4.5 3 5.5v13C6 17.5 9.5 17.5 12 19c2.5-1.5 6-1.5 9-.5v-13C18 4.5 14.5 4.5 12 6z"/><path d="M12 6v13"/></svg>1,000+ Books</span></h2><p>Payment ke turant baad access</p></div><button type="button" class="co-x" style="display:grid;place-items:center" id="coClose" aria-label="Close checkout"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
   <div class="co-ends" aria-live="off">Christmas Offer · Ends in <b class="t-left">1:24:56</b></div>
   <div class="co-perks">
-   <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>7-Day Video Course</span>
-   <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>1,000+ Ebooks FREE</span>
-   <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>Lifetime Access</span>
-   <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>Instant Download</span>
+   <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>7-Day Video</span>
+   <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>1,000+ Ebooks FREE</span>
+   <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>Lifetime</span>
+   <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>Instant Access</span>
   </div>
   <div class="co-sec">
    <span class="co-lab" id="coLangLab">Course kis language mein chahiye?</span>
